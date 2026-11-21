@@ -49,4 +49,24 @@ struct ListKitchen
   adrKitchen last;
 };
 
+/* I.S. sembarang
+   F.S. terbentuk list kitchen kosong, L.first dan L.last bernilai Nil */
+void createListKitchen(ListKitchen &L);
+
+/* I.S. L terdefinisi
+   F.S. mengembalikan true jika list kitchen kosong, false jika tidak */
+bool isEmptyKitchen(ListKitchen L);
+
+/* I.S. K terdefinisi
+   F.S. mengembalikan true jika kitchen K belum punya menu, false jika sudah */
+bool isEmptyMenu(adrKitchen K);
+
+/* I.S. x berisi data kitchen
+   F.S. mengembalikan alamat elemen kitchen baru berisi x, prev, next, dan firstMenu bernilai Nil */
+adrKitchen createElemenKitchen(Kitchen x);
+
+/* I.S. x berisi data menu
+   F.S. mengembalikan alamat elemen menu baru berisi x, next bernilai Nil */
+adrMenu createElemenMenu(Menu x);
+
 #endif
