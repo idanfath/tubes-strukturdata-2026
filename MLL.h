@@ -69,4 +69,12 @@ adrKitchen createElemenKitchen(Kitchen x);
    F.S. mengembalikan alamat elemen menu baru berisi x, next bernilai Nil */
 adrMenu createElemenMenu(Menu x);
 
+/* I.S. L terdefinisi, mungkin kosong, P sudah dialokasi
+   F.S. P menjadi elemen terakhir list kitchen */
+void insertLastKitchen(ListKitchen &L, adrKitchen P);
+
+/* I.S. K terdefinisi, P sudah dialokasi
+   F.S. P menjadi menu pertama milik kitchen K */
+void insertFirstMenu(adrKitchen K, adrMenu P);
+
 #endif

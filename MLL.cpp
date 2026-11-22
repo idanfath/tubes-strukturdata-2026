@@ -33,3 +33,24 @@ adrMenu createElemenMenu(Menu x)
   P->next = Nil;
   return P;
 }
+
+void insertLastKitchen(ListKitchen &L, adrKitchen P)
+{
+  if (isEmptyKitchen(L))
+  {
+    L.first = P;
+    L.last = P;
+  }
+  else
+  {
+    P->prev = L.last;
+    L.last->next = P;
+    L.last = P;
+  }
+}
+
+void insertFirstMenu(adrKitchen K, adrMenu P)
+{
+  P->next = K->firstMenu;
+  K->firstMenu = P;
+}
