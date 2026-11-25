@@ -21,4 +21,12 @@ void createTree(adrBST &root);
    F.S. mengembalikan alamat node baru berisi key dan data, left dan right bernilai Nil */
 adrBST createNodeBST(string key, adrKitchen data);
 
+/* I.S. root mungkin kosong, P sudah dialokasi
+   F.S. P masuk ke tree sesuai aturan BST, tidak dimasukkan jika key sudah ada */
+void insertBST(adrBST &root, adrBST P);
+
+/* I.S. root mungkin kosong
+   F.S. mengembalikan alamat node dengan key tersebut, atau Nil jika tidak ada */
+adrBST searchBST(adrBST root, string key);
+
 #endif

@@ -14,3 +14,35 @@ adrBST createNodeBST(string key, adrKitchen data)
   P->right = Nil;
   return P;
 }
+
+void insertBST(adrBST &root, adrBST P)
+{
+  if (root == Nil)
+  {
+    root = P;
+  }
+  else if (P->key < root->key)
+  {
+    insertBST(root->left, P);
+  }
+  else if (P->key > root->key)
+  {
+    insertBST(root->right, P);
+  }
+}
+
+adrBST searchBST(adrBST root, string key)
+{
+  if (root == Nil || root->key == key)
+  {
+    return root;
+  }
+  else if (key < root->key)
+  {
+    return searchBST(root->left, key);
+  }
+  else
+  {
+    return searchBST(root->right, key);
+  }
+}
