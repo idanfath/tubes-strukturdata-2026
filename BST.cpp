@@ -46,3 +46,33 @@ adrBST searchBST(adrBST root, string key)
     return searchBST(root->right, key);
   }
 }
+
+void inOrder(adrBST root)
+{
+  if (root != Nil)
+  {
+    inOrder(root->left);
+    cout << root->key << " ";
+    inOrder(root->right);
+  }
+}
+
+void preOrder(adrBST root)
+{
+  if (root != Nil)
+  {
+    cout << root->key << " ";
+    preOrder(root->left);
+    preOrder(root->right);
+  }
+}
+
+void postOrder(adrBST root)
+{
+  if (root != Nil)
+  {
+    postOrder(root->left);
+    postOrder(root->right);
+    cout << root->key << " ";
+  }
+}

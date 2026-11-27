@@ -29,4 +29,16 @@ void insertBST(adrBST &root, adrBST P);
    F.S. mengembalikan alamat node dengan key tersebut, atau Nil jika tidak ada */
 adrBST searchBST(adrBST root, string key);
 
+/* I.S. root mungkin kosong
+   F.S. menampilkan key setiap node secara in-order */
+void inOrder(adrBST root);
+
+/* I.S. root mungkin kosong
+   F.S. menampilkan key setiap node secara pre-order */
+void preOrder(adrBST root);
+
+/* I.S. root mungkin kosong
+   F.S. menampilkan key setiap node secara post-order */
+void postOrder(adrBST root);
+
 #endif
