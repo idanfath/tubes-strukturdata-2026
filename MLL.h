@@ -77,4 +77,17 @@ void insertLastKitchen(ListKitchen &L, adrKitchen P);
    F.S. P menjadi menu pertama milik kitchen K */
 void insertFirstMenu(adrKitchen K, adrMenu P);
 
+/* I.S. L terdefinisi, mungkin kosong
+   F.S. mengembalikan alamat kitchen dengan id idKitchen, atau Nil jika tidak ada */
+adrKitchen searchKitchen(ListKitchen L, string idKitchen);
+
+/* I.S. L terdefinisi, mungkin kosong
+   F.S. M berisi alamat menu dengan id idMenu dan K berisi kitchen pemiliknya,
+        K dan M bernilai Nil jika menu tidak ditemukan */
+void searchMenu(ListKitchen L, string idMenu, adrKitchen &K, adrMenu &M);
+
+/* I.S. K terdefinisi
+   F.S. mengembalikan true jika menu dengan id idMenu ada di list menu K, false jika tidak */
+bool isRelated(adrKitchen K, string idMenu);
+
 #endif
