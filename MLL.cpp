@@ -116,3 +116,83 @@ bool isRelated(adrKitchen K, string idMenu)
   }
   return found;
 }
+
+int countMenu(adrKitchen K)
+{
+  int jumlah = 0;
+  adrMenu M = K->firstMenu;
+  while (M != Nil)
+  {
+    jumlah++;
+    M = M->next;
+  }
+  return jumlah;
+}
+
+int countKitchenOfMenu(ListKitchen L, string idMenu)
+{
+  adrKitchen K;
+  adrMenu M;
+  searchMenu(L, idMenu, K, M);
+  if (M != Nil)
+  {
+    return 1;
+  }
+  else
+  {
+    return 0;
+  }
+}
+
+void displayKitchenWithMenu(ListKitchen L)
+{
+  adrKitchen K = L.first;
+  adrMenu M;
+  if (isEmptyKitchen(L))
+  {
+    cout << "Belum ada kitchen." << endl;
+  }
+  while (K != Nil)
+  {
+    cout << "[" << K->info.idKitchen << "] " << K->info.namaKitchen
+         << " | " << K->info.alamat << " | " << K->info.jamOperasional
+         << " | rating " << K->info.rating << endl;
+    M = K->firstMenu;
+    if (isEmptyMenu(K))
+    {
+      cout << "  (belum ada menu)" << endl;
+    }
+    while (M != Nil)
+    {
+      cout << "  " << M->info.idMenu << " " << M->info.namaMenu
+           << " | " << M->info.kategori << " | Rp" << M->info.harga
+           << " | stok " << M->info.stok << endl;
+      M = M->next;
+    }
+    cout << endl;
+    K = K->next;
+  }
+}
+
+void displayMenuWithKitchen(ListKitchen L)
+{
+  adrKitchen K = L.first;
+  adrMenu M;
+  int jumlah = 0;
+  while (K != Nil)
+  {
+    M = K->firstMenu;
+    while (M != Nil)
+    {
+      cout << M->info.idMenu << " " << M->info.namaMenu
+           << " -> " << K->info.idKitchen << " " << K->info.namaKitchen << endl;
+      jumlah++;
+      M = M->next;
+    }
+    K = K->next;
+  }
+  if (jumlah == 0)
+  {
+    cout << "Belum ada menu." << endl;
+  }
+}
