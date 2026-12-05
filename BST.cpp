@@ -76,3 +76,58 @@ void postOrder(adrBST root)
     cout << root->key << " ";
   }
 }
+
+adrBST minBST(adrBST root)
+{
+  if (root->left == Nil)
+  {
+    return root;
+  }
+  else
+  {
+    return minBST(root->left);
+  }
+}
+
+adrBST maxBST(adrBST root)
+{
+  if (root->right == Nil)
+  {
+    return root;
+  }
+  else
+  {
+    return maxBST(root->right);
+  }
+}
+
+int heightBST(adrBST root)
+{
+  int kiri, kanan;
+  if (root == Nil)
+  {
+    return 0;
+  }
+  kiri = heightBST(root->left);
+  kanan = heightBST(root->right);
+  if (kiri > kanan)
+  {
+    return 1 + kiri;
+  }
+  else
+  {
+    return 1 + kanan;
+  }
+}
+
+int countNodeBST(adrBST root)
+{
+  if (root == Nil)
+  {
+    return 0;
+  }
+  else
+  {
+    return 1 + countNodeBST(root->left) + countNodeBST(root->right);
+  }
+}

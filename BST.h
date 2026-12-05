@@ -41,4 +41,20 @@ void preOrder(adrBST root);
    F.S. menampilkan key setiap node secara post-order */
 void postOrder(adrBST root);
 
+/* I.S. root tidak kosong
+   F.S. mengembalikan alamat node dengan key terkecil */
+adrBST minBST(adrBST root);
+
+/* I.S. root tidak kosong
+   F.S. mengembalikan alamat node dengan key terbesar */
+adrBST maxBST(adrBST root);
+
+/* I.S. root mungkin kosong
+   F.S. mengembalikan tinggi tree, 0 jika tree kosong */
+int heightBST(adrBST root);
+
+/* I.S. root mungkin kosong
+   F.S. mengembalikan jumlah node di tree */
+int countNodeBST(adrBST root);
+
 #endif
