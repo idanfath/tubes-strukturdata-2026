@@ -90,6 +90,14 @@ void searchMenu(ListKitchen L, string idMenu, adrKitchen &K, adrMenu &M);
    F.S. mengembalikan true jika menu dengan id idMenu ada di list menu K, false jika tidak */
 bool isRelated(adrKitchen K, string idMenu);
 
+/* I.S. L tidak kosong, K adalah elemen di L
+   F.S. semua menu milik K dihapus, lalu K dilepas dari L dan dihapus */
+void deleteKitchen(ListKitchen &L, adrKitchen K);
+
+/* I.S. K terdefinisi, M adalah menu milik K
+   F.S. M dilepas dari list menu K dan dihapus */
+void deleteMenu(adrKitchen K, adrMenu M);
+
 /* I.S. K terdefinisi
    F.S. mengembalikan jumlah menu milik kitchen K */
 int countMenu(adrKitchen K);

@@ -117,6 +117,61 @@ bool isRelated(adrKitchen K, string idMenu)
   return found;
 }
 
+void deleteKitchen(ListKitchen &L, adrKitchen K)
+{
+  adrMenu M = K->firstMenu;
+  adrMenu hapus;
+  while (M != Nil)
+  {
+    hapus = M;
+    M = M->next;
+    delete hapus;
+  }
+  K->firstMenu = Nil;
+
+  if (L.first == K && L.last == K)
+  {
+    L.first = Nil;
+    L.last = Nil;
+  }
+  else if (L.first == K)
+  {
+    L.first = K->next;
+    L.first->prev = Nil;
+  }
+  else if (L.last == K)
+  {
+    L.last = K->prev;
+    L.last->next = Nil;
+  }
+  else
+  {
+    K->prev->next = K->next;
+    K->next->prev = K->prev;
+  }
+  delete K;
+}
+
+void deleteMenu(adrKitchen K, adrMenu M)
+{
+  adrMenu Q;
+  if (K->firstMenu == M)
+  {
+    K->firstMenu = M->next;
+  }
+  else
+  {
+    Q = K->firstMenu;
+    while (Q->next != M)
+    {
+      Q = Q->next;
+    }
+    Q->next = M->next;
+  }
+  M->next = Nil;
+  delete M;
+}
+
 int countMenu(adrKitchen K)
 {
   int jumlah = 0;
