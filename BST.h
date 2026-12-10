@@ -30,6 +30,10 @@ void insertBST(adrBST &root, adrBST P);
 adrBST searchBST(adrBST root, string key);
 
 /* I.S. root mungkin kosong
+   F.S. node dengan key tersebut dihapus jika ada, mengembalikan root yang baru */
+adrBST deleteBST(adrBST root, string key);
+
+/* I.S. root mungkin kosong
    F.S. menampilkan key setiap node secara in-order */
 void inOrder(adrBST root);
 

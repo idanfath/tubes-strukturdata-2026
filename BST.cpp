@@ -47,6 +47,46 @@ adrBST searchBST(adrBST root, string key)
   }
 }
 
+adrBST deleteBST(adrBST root, string key)
+{
+  adrBST temp;
+  if (root == Nil)
+  {
+    return root;
+  }
+  if (key < root->key)
+  {
+    root->left = deleteBST(root->left, key);
+  }
+  else if (key > root->key)
+  {
+    root->right = deleteBST(root->right, key);
+  }
+  else
+  {
+    if (root->left == Nil)
+    {
+      temp = root->right;
+      delete root;
+      return temp;
+    }
+    else if (root->right == Nil)
+    {
+      temp = root->left;
+      delete root;
+      return temp;
+    }
+    else
+    {
+      temp = minBST(root->right);
+      root->key = temp->key;
+      root->data = temp->data;
+      root->right = deleteBST(root->right, temp->key);
+    }
+  }
+  return root;
+}
+
 void inOrder(adrBST root)
 {
   if (root != Nil)
