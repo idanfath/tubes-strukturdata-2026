@@ -114,4 +114,20 @@ void displayKitchenWithMenu(ListKitchen L);
    F.S. menampilkan setiap menu beserta kitchen pemiliknya */
 void displayMenuWithKitchen(ListKitchen L);
 
+/* I.S. K terdefinisi
+   F.S. menampilkan semua menu milik kitchen K */
+void displayMenuKitchen(adrKitchen K);
+
+/* I.S. K terdefinisi
+   F.S. mengembalikan rata-rata harga menu milik K, atau 0 jika K belum punya menu */
+float averagePrice(adrKitchen K);
+
+/* I.S. K terdefinisi
+   F.S. mengembalikan persentase menu K yang stoknya 0, atau 0 jika K belum punya menu */
+float soldOutPercentage(adrKitchen K);
+
+/* I.S. L terdefinisi, mungkin kosong
+   F.S. menampilkan jumlah menu, rata-rata harga, dan persentase menu habis setiap kitchen */
+void displayStatistik(ListKitchen L);
+
 #endif

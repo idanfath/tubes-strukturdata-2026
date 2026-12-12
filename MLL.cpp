@@ -202,7 +202,6 @@ int countKitchenOfMenu(ListKitchen L, string idMenu)
 void displayKitchenWithMenu(ListKitchen L)
 {
   adrKitchen K = L.first;
-  adrMenu M;
   if (isEmptyKitchen(L))
   {
     cout << "Belum ada kitchen." << endl;
@@ -212,18 +211,7 @@ void displayKitchenWithMenu(ListKitchen L)
     cout << "[" << K->info.idKitchen << "] " << K->info.namaKitchen
          << " | " << K->info.alamat << " | " << K->info.jamOperasional
          << " | rating " << K->info.rating << endl;
-    M = K->firstMenu;
-    if (isEmptyMenu(K))
-    {
-      cout << "  (belum ada menu)" << endl;
-    }
-    while (M != Nil)
-    {
-      cout << "  " << M->info.idMenu << " " << M->info.namaMenu
-           << " | " << M->info.kategori << " | Rp" << M->info.harga
-           << " | stok " << M->info.stok << endl;
-      M = M->next;
-    }
+    displayMenuKitchen(K);
     cout << endl;
     K = K->next;
   }
@@ -249,5 +237,89 @@ void displayMenuWithKitchen(ListKitchen L)
   if (jumlah == 0)
   {
     cout << "Belum ada menu." << endl;
+  }
+}
+
+void displayMenuKitchen(adrKitchen K)
+{
+  adrMenu M = K->firstMenu;
+  if (isEmptyMenu(K))
+  {
+    cout << "  (belum ada menu)" << endl;
+  }
+  while (M != Nil)
+  {
+    cout << "  " << M->info.idMenu << " " << M->info.namaMenu
+         << " | " << M->info.kategori << " | Rp" << M->info.harga
+         << " | stok " << M->info.stok << endl;
+    M = M->next;
+  }
+}
+
+float averagePrice(adrKitchen K)
+{
+  int total = 0;
+  int jumlah = countMenu(K);
+  adrMenu M = K->firstMenu;
+  while (M != Nil)
+  {
+    total = total + M->info.harga;
+    M = M->next;
+  }
+  if (jumlah == 0)
+  {
+    return 0;
+  }
+  else
+  {
+    return (float)total / jumlah;
+  }
+}
+
+float soldOutPercentage(adrKitchen K)
+{
+  int habis = 0;
+  int jumlah = countMenu(K);
+  adrMenu M = K->firstMenu;
+  while (M != Nil)
+  {
+    if (M->info.stok == 0)
+    {
+      habis++;
+    }
+    M = M->next;
+  }
+  if (jumlah == 0)
+  {
+    return 0;
+  }
+  else
+  {
+    return (float)habis / jumlah * 100;
+  }
+}
+
+void displayStatistik(ListKitchen L)
+{
+  adrKitchen K = L.first;
+  if (isEmptyKitchen(L))
+  {
+    cout << "Belum ada kitchen." << endl;
+  }
+  while (K != Nil)
+  {
+    cout << "[" << K->info.idKitchen << "] " << K->info.namaKitchen << endl;
+    cout << "  Jumlah menu : " << countMenu(K) << endl;
+    if (isEmptyMenu(K))
+    {
+      cout << "  Rata-rata : belum ada menu" << endl;
+      cout << "  Menu habis : belum ada menu" << endl;
+    }
+    else
+    {
+      cout << "  Rata-rata : Rp" << averagePrice(K) << endl;
+      cout << "  Menu habis : " << soldOutPercentage(K) << "%" << endl;
+    }
+    K = K->next;
   }
 }
