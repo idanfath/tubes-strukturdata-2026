@@ -43,18 +43,25 @@ int main()
       Kitchen dataKitchen;
       cout << "ID kitchen      : ";
       cin >> dataKitchen.idKitchen;
-      cout << "Nama kitchen    : ";
-      cin >> dataKitchen.namaKitchen;
-      cout << "Alamat          : ";
-      cin >> dataKitchen.alamat;
-      cout << "Jam operasional : ";
-      cin >> dataKitchen.jamOperasional;
-      cout << "Rating          : ";
-      cin >> dataKitchen.rating;
-      K = createElemenKitchen(dataKitchen);
-      insertLastKitchen(L, K);
-      insertBST(root, createNodeBST(dataKitchen.idKitchen, K));
-      cout << "Kitchen ditambahkan." << endl;
+      if (searchBST(root, dataKitchen.idKitchen) != Nil)
+      {
+        cout << "ID kitchen sudah dipakai." << endl;
+      }
+      else
+      {
+        cout << "Nama kitchen    : ";
+        cin >> dataKitchen.namaKitchen;
+        cout << "Alamat          : ";
+        cin >> dataKitchen.alamat;
+        cout << "Jam operasional : ";
+        cin >> dataKitchen.jamOperasional;
+        cout << "Rating          : ";
+        cin >> dataKitchen.rating;
+        K = createElemenKitchen(dataKitchen);
+        insertLastKitchen(L, K);
+        insertBST(root, createNodeBST(dataKitchen.idKitchen, K));
+        cout << "Kitchen ditambahkan." << endl;
+      }
     }
     else if (pilihan == 2)
     {
@@ -70,17 +77,25 @@ int main()
         Menu dataMenu;
         cout << "ID menu    : ";
         cin >> dataMenu.idMenu;
-        dataMenu.idKitchen = idKitchen;
-        cout << "Nama menu  : ";
-        cin >> dataMenu.namaMenu;
-        cout << "Kategori   : ";
-        cin >> dataMenu.kategori;
-        cout << "Harga      : ";
-        cin >> dataMenu.harga;
-        cout << "Stok       : ";
-        cin >> dataMenu.stok;
-        insertFirstMenu(N->data, createElemenMenu(dataMenu));
-        cout << "Menu ditambahkan." << endl;
+        searchMenu(L, dataMenu.idMenu, K, M);
+        if (M != Nil)
+        {
+          cout << "ID menu sudah dipakai." << endl;
+        }
+        else
+        {
+          dataMenu.idKitchen = idKitchen;
+          cout << "Nama menu  : ";
+          cin >> dataMenu.namaMenu;
+          cout << "Kategori   : ";
+          cin >> dataMenu.kategori;
+          cout << "Harga      : ";
+          cin >> dataMenu.harga;
+          cout << "Stok       : ";
+          cin >> dataMenu.stok;
+          insertFirstMenu(N->data, createElemenMenu(dataMenu));
+          cout << "Menu ditambahkan." << endl;
+        }
       }
     }
     else if (pilihan == 3)
