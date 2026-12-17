@@ -29,6 +29,31 @@ void insertDemoData(ListKitchen &L, adrBST &root)
   }
 }
 
+/* I.S. prompt berisi teks pertanyaan untuk pengguna
+   F.S. prompt ditampilkan, mengembalikan satu baris input pengguna (boleh berisi spasi) */
+string inputLine(string prompt)
+{
+  string s;
+  cout << prompt;
+  getline(cin >> ws, s);
+  return s;
+}
+
+/* I.S. root mungkin kosong
+   F.S. idKitchen berisi id dari input pengguna, mengembalikan node BST dengan id tersebut,
+        atau Nil dan menampilkan pesan jika kitchen tidak ditemukan */
+adrBST cariKitchen(adrBST root, string &idKitchen)
+{
+  cout << "ID kitchen : ";
+  cin >> idKitchen;
+  adrBST N = searchBST(root, idKitchen);
+  if (N == Nil)
+  {
+    cout << "Kitchen tidak ditemukan." << endl;
+  }
+  return N;
+}
+
 int main()
 {
   ListKitchen L;
@@ -75,12 +100,9 @@ int main()
       }
       else
       {
-        cout << "Nama kitchen    : ";
-        cin >> dataKitchen.namaKitchen;
-        cout << "Alamat          : ";
-        cin >> dataKitchen.alamat;
-        cout << "Jam operasional : ";
-        cin >> dataKitchen.jamOperasional;
+        dataKitchen.namaKitchen = inputLine("Nama kitchen    : ");
+        dataKitchen.alamat = inputLine("Alamat          : ");
+        dataKitchen.jamOperasional = inputLine("Jam operasional : ");
         cout << "Rating          : ";
         cin >> dataKitchen.rating;
         K = createElemenKitchen(dataKitchen);
@@ -91,14 +113,8 @@ int main()
     }
     else if (pilihan == 2)
     {
-      cout << "ID kitchen : ";
-      cin >> idKitchen;
-      adrBST N = searchBST(root, idKitchen);
-      if (N == Nil)
-      {
-        cout << "Kitchen tidak ditemukan." << endl;
-      }
-      else
+      adrBST N = cariKitchen(root, idKitchen);
+      if (N != Nil)
       {
         Menu dataMenu;
         cout << "ID menu    : ";
@@ -111,10 +127,8 @@ int main()
         else
         {
           dataMenu.idKitchen = idKitchen;
-          cout << "Nama menu  : ";
-          cin >> dataMenu.namaMenu;
-          cout << "Kategori   : ";
-          cin >> dataMenu.kategori;
+          dataMenu.namaMenu = inputLine("Nama menu  : ");
+          dataMenu.kategori = inputLine("Kategori   : ");
           cout << "Harga      : ";
           cin >> dataMenu.harga;
           cout << "Stok       : ";
@@ -126,14 +140,8 @@ int main()
     }
     else if (pilihan == 3)
     {
-      cout << "ID kitchen : ";
-      cin >> idKitchen;
-      adrBST N = searchBST(root, idKitchen);
-      if (N == Nil)
-      {
-        cout << "Kitchen tidak ditemukan." << endl;
-      }
-      else
+      adrBST N = cariKitchen(root, idKitchen);
+      if (N != Nil)
       {
         K = N->data;
         root = deleteBST(root, idKitchen);
@@ -158,14 +166,8 @@ int main()
     }
     else if (pilihan == 5)
     {
-      cout << "ID kitchen : ";
-      cin >> idKitchen;
-      adrBST N = searchBST(root, idKitchen);
-      if (N == Nil)
-      {
-        cout << "Kitchen tidak ditemukan." << endl;
-      }
-      else
+      adrBST N = cariKitchen(root, idKitchen);
+      if (N != Nil)
       {
         K = N->data;
         cout << "Nama            : " << K->info.namaKitchen << endl;
@@ -193,14 +195,8 @@ int main()
     }
     else if (pilihan == 7)
     {
-      cout << "ID kitchen : ";
-      cin >> idKitchen;
-      adrBST N = searchBST(root, idKitchen);
-      if (N == Nil)
-      {
-        cout << "Kitchen tidak ditemukan." << endl;
-      }
-      else
+      adrBST N = cariKitchen(root, idKitchen);
+      if (N != Nil)
       {
         cout << "ID menu    : ";
         cin >> idMenu;
@@ -224,14 +220,8 @@ int main()
     }
     else if (pilihan == 10)
     {
-      cout << "ID kitchen : ";
-      cin >> idKitchen;
-      adrBST N = searchBST(root, idKitchen);
-      if (N == Nil)
-      {
-        cout << "Kitchen tidak ditemukan." << endl;
-      }
-      else
+      adrBST N = cariKitchen(root, idKitchen);
+      if (N != Nil)
       {
         cout << "Menu " << N->data->info.namaKitchen << ":" << endl;
         displayMenuKitchen(N->data);
