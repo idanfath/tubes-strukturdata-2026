@@ -4,6 +4,31 @@
 #include "BST.h"
 using namespace std;
 
+/* I.S. list kitchen L dan BST root kosong
+   F.S. L dan root berisi data contoh: tiga kitchen dan tiga menu */
+void insertDemoData(ListKitchen &L, adrBST &root)
+{
+  Kitchen dataKitchen[3] = {
+      {"K01", "Dapur Nusantara", "Jl. Sukabirus 10", "10.00-22.00", 4.5f},
+      {"K02", "Dapur Kopi", "Jl. Sukapura 5", "08.00-20.00", 4.2f},
+      {"K03", "Dapur Sehat", "Jl. Telekomunikasi 1", "09.00-21.00", 4.0f}};
+  Menu dataMenu[3] = {
+      {"M01", "K01", "Nasi Goreng", "Makanan", 18000, 10},
+      {"M02", "K01", "Es Teh", "Minuman", 5000, 0},
+      {"M03", "K02", "Kopi Susu", "Minuman", 15000, 7}};
+  for (int i = 0; i < 3; i++)
+  {
+    adrKitchen K = createElemenKitchen(dataKitchen[i]);
+    insertLastKitchen(L, K);
+    insertBST(root, createNodeBST(dataKitchen[i].idKitchen, K));
+  }
+  for (int i = 0; i < 3; i++)
+  {
+    adrBST N = searchBST(root, dataMenu[i].idKitchen);
+    insertFirstMenu(N->data, createElemenMenu(dataMenu[i]));
+  }
+}
+
 int main()
 {
   ListKitchen L;
@@ -15,6 +40,7 @@ int main()
 
   createListKitchen(L);
   createTree(root);
+  insertDemoData(L, root);
 
   while (pilihan != 0)
   {
