@@ -358,9 +358,116 @@ void displayStatistik(ListKitchen L)
     }
     else
     {
+      cout << "  Variasi kategori : " << countCategory(K) << endl;
       cout << "  Rata-rata : Rp" << averagePrice(K) << endl;
       cout << "  Menu habis : " << soldOutPercentage(K) << "%" << endl;
     }
     K = K->next;
   }
+}
+
+/* I.S. K terdefinisi, M adalah menu milik K
+   F.S. mengembalikan true jika tidak ada menu sebelum M di list menu K yang kategorinya sama dengan M */
+bool isFirstCategory(adrKitchen K, adrMenu M)
+{
+  adrMenu Q = K->firstMenu;
+  bool sama = false;
+  while (Q != M && !sama)
+  {
+    if (Q->info.kategori == M->info.kategori)
+    {
+      sama = true;
+    }
+    else
+    {
+      Q = Q->next;
+    }
+  }
+  return !sama;
+}
+
+/* I.S. K terdefinisi
+   F.S. mengembalikan jumlah kategori berbeda dari menu milik K */
+int countCategory(adrKitchen K)
+{
+  int jumlah = 0;
+  adrMenu M = K->firstMenu;
+  while (M != nullptr)
+  {
+    if (isFirstCategory(K, M))
+    {
+      jumlah++;
+    }
+    M = M->next;
+  }
+  return jumlah;
+}
+
+/* I.S. K terdefinisi
+   F.S. menampilkan rata-rata harga menu K untuk setiap kategori */
+void displayAveragePerCategory(adrKitchen K)
+{
+  adrMenu M = K->firstMenu;
+  adrMenu Q;
+  int total, jumlah;
+  if (isEmptyMenu(K))
+  {
+    cout << "  (belum ada menu)" << endl;
+  }
+  while (M != nullptr)
+  {
+    if (isFirstCategory(K, M))
+    {
+      total = 0;
+      jumlah = 0;
+      Q = M;
+      while (Q != nullptr)
+      {
+        if (Q->info.kategori == M->info.kategori)
+        {
+          total = total + Q->info.harga;
+          jumlah++;
+        }
+        Q = Q->next;
+      }
+      cout << "  " << M->info.kategori << " : Rp" << (float)total / jumlah
+           << " (" << jumlah << " menu)" << endl;
+    }
+    M = M->next;
+  }
+}
+
+/* I.S. L terdefinisi, M adalah menu di L
+   F.S. mengembalikan menu lain sekategori dengan M yang selisih harganya paling kecil,
+        atau nullptr jika tidak ada menu lain sekategori */
+adrMenu recommendMenu(ListKitchen L, adrMenu M)
+{
+  adrKitchen K = L.first;
+  adrMenu Q;
+  adrMenu hasil = nullptr;
+  int selisih;
+  int selisihTerkecil = 0;
+  while (K != nullptr)
+  {
+    Q = K->firstMenu;
+    while (Q != nullptr)
+    {
+      if (Q != M && Q->info.kategori == M->info.kategori)
+      {
+        selisih = Q->info.harga - M->info.harga;
+        if (selisih < 0)
+        {
+          selisih = -selisih;
+        }
+        if (hasil == nullptr || selisih < selisihTerkecil)
+        {
+          hasil = Q;
+          selisihTerkecil = selisih;
+        }
+      }
+      Q = Q->next;
+    }
+    K = K->next;
+  }
+  return hasil;
 }

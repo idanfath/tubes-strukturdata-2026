@@ -87,4 +87,12 @@ float soldOutPercentage(adrKitchen K);
 
 void displayStatistik(ListKitchen L);
 
+bool isFirstCategory(adrKitchen K, adrMenu M);
+
+int countCategory(adrKitchen K);
+
+void displayAveragePerCategory(adrKitchen K);
+
+adrMenu recommendMenu(ListKitchen L, adrMenu M);
+
 #endif

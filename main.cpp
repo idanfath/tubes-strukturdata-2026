@@ -84,6 +84,8 @@ int main()
     cout << "11. Statistik setiap kitchen" << endl;
     cout << "12. Penelusuran BST" << endl;
     cout << "13. Informasi BST" << endl;
+    cout << "14. Rata-rata harga per kategori satu kitchen" << endl;
+    cout << "15. Rekomendasi menu sekategori dengan harga terdekat" << endl;
     cout << "0. Keluar" << endl;
     cout << "Pilih: ";
     cin >> pilihan;
@@ -255,6 +257,39 @@ int main()
         cout << "Maksimum     : " << maxBST(root)->key << endl;
         cout << "Tinggi       : " << heightBST(root) << endl;
         cout << "Jumlah node  : " << countNodeBST(root) << endl;
+      }
+    }
+    else if (pilihan == 14)
+    {
+      adrBST N = cariKitchen(root, idKitchen);
+      if (N != nullptr)
+      {
+        cout << "Rata-rata harga per kategori " << N->data->info.namaKitchen << ":" << endl;
+        displayAveragePerCategory(N->data);
+      }
+    }
+    else if (pilihan == 15)
+    {
+      cout << "ID menu : ";
+      cin >> idMenu;
+      searchMenu(L, idMenu, K, M);
+      if (M == nullptr)
+      {
+        cout << "Menu tidak ditemukan." << endl;
+      }
+      else
+      {
+        adrMenu R = recommendMenu(L, M);
+        if (R == nullptr)
+        {
+          cout << "Tidak ada menu lain berkategori " << M->info.kategori << "." << endl;
+        }
+        else
+        {
+          searchMenu(L, R->info.idMenu, K, M);
+          cout << "Rekomendasi : " << R->info.idMenu << " " << R->info.namaMenu
+               << " | Rp" << R->info.harga << " | " << K->info.namaKitchen << endl;
+        }
       }
     }
     else if (pilihan != 0)
