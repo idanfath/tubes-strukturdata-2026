@@ -1,46 +1,46 @@
 #include "MLL.h"
 
 /* I.S. sembarang
-   F.S. terbentuk list kitchen kosong, L.first dan L.last bernilai Nil */
+   F.S. terbentuk list kitchen kosong, L.first dan L.last bernilai nullptr */
 void createListKitchen(ListKitchen &L)
 {
-  L.first = Nil;
-  L.last = Nil;
+  L.first = nullptr;
+  L.last = nullptr;
 }
 
 /* I.S. L terdefinisi
    F.S. mengembalikan true jika list kitchen kosong, false jika tidak */
 bool isEmptyKitchen(ListKitchen L)
 {
-  return L.first == Nil;
+  return L.first == nullptr;
 }
 
 /* I.S. K terdefinisi
    F.S. mengembalikan true jika kitchen K belum punya menu, false jika sudah */
 bool isEmptyMenu(adrKitchen K)
 {
-  return K->firstMenu == Nil;
+  return K->firstMenu == nullptr;
 }
 
 /* I.S. x berisi data kitchen
-   F.S. mengembalikan alamat elemen kitchen baru berisi x, prev, next, dan firstMenu bernilai Nil */
+   F.S. mengembalikan alamat elemen kitchen baru berisi x, prev, next, dan firstMenu bernilai nullptr */
 adrKitchen createElemenKitchen(Kitchen x)
 {
   adrKitchen P = new elmKitchen;
   P->info = x;
-  P->prev = Nil;
-  P->next = Nil;
-  P->firstMenu = Nil;
+  P->prev = nullptr;
+  P->next = nullptr;
+  P->firstMenu = nullptr;
   return P;
 }
 
 /* I.S. x berisi data menu
-   F.S. mengembalikan alamat elemen menu baru berisi x, next bernilai Nil */
+   F.S. mengembalikan alamat elemen menu baru berisi x, next bernilai nullptr */
 adrMenu createElemenMenu(Menu x)
 {
   adrMenu P = new elmMenu;
   P->info = x;
-  P->next = Nil;
+  P->next = nullptr;
   return P;
 }
 
@@ -70,12 +70,12 @@ void insertFirstMenu(adrKitchen K, adrMenu P)
 }
 
 /* I.S. L terdefinisi, mungkin kosong
-   F.S. mengembalikan alamat kitchen dengan id idKitchen, atau Nil jika tidak ada */
+   F.S. mengembalikan alamat kitchen dengan id idKitchen, atau nullptr jika tidak ada */
 adrKitchen searchKitchen(ListKitchen L, string idKitchen)
 {
   adrKitchen P = L.first;
   bool found = false;
-  while (P != Nil && !found)
+  while (P != nullptr && !found)
   {
     if (P->info.idKitchen == idKitchen)
     {
@@ -91,16 +91,16 @@ adrKitchen searchKitchen(ListKitchen L, string idKitchen)
 
 /* I.S. L terdefinisi, mungkin kosong
    F.S. M berisi alamat menu dengan id idMenu dan K berisi kitchen pemiliknya,
-        K dan M bernilai Nil jika menu tidak ditemukan */
+        K dan M bernilai nullptr jika menu tidak ditemukan */
 void searchMenu(ListKitchen L, string idMenu, adrKitchen &K, adrMenu &M)
 {
   bool found = false;
   K = L.first;
-  M = Nil;
-  while (K != Nil && !found)
+  M = nullptr;
+  while (K != nullptr && !found)
   {
     M = K->firstMenu;
-    while (M != Nil && !found)
+    while (M != nullptr && !found)
     {
       if (M->info.idMenu == idMenu)
       {
@@ -124,7 +124,7 @@ bool isRelated(adrKitchen K, string idMenu)
 {
   adrMenu M = K->firstMenu;
   bool found = false;
-  while (M != Nil && !found)
+  while (M != nullptr && !found)
   {
     if (M->info.idMenu == idMenu)
     {
@@ -144,28 +144,28 @@ void deleteKitchen(ListKitchen &L, adrKitchen K)
 {
   adrMenu M = K->firstMenu;
   adrMenu hapus;
-  while (M != Nil)
+  while (M != nullptr)
   {
     hapus = M;
     M = M->next;
     delete hapus;
   }
-  K->firstMenu = Nil;
+  K->firstMenu = nullptr;
 
   if (L.first == K && L.last == K)
   {
-    L.first = Nil;
-    L.last = Nil;
+    L.first = nullptr;
+    L.last = nullptr;
   }
   else if (L.first == K)
   {
     L.first = K->next;
-    L.first->prev = Nil;
+    L.first->prev = nullptr;
   }
   else if (L.last == K)
   {
     L.last = K->prev;
-    L.last->next = Nil;
+    L.last->next = nullptr;
   }
   else
   {
@@ -193,7 +193,7 @@ void deleteMenu(adrKitchen K, adrMenu M)
     }
     Q->next = M->next;
   }
-  M->next = Nil;
+  M->next = nullptr;
   delete M;
 }
 
@@ -203,7 +203,7 @@ int countMenu(adrKitchen K)
 {
   int jumlah = 0;
   adrMenu M = K->firstMenu;
-  while (M != Nil)
+  while (M != nullptr)
   {
     jumlah++;
     M = M->next;
@@ -218,7 +218,7 @@ int countKitchenOfMenu(ListKitchen L, string idMenu)
   adrKitchen K;
   adrMenu M;
   searchMenu(L, idMenu, K, M);
-  if (M != Nil)
+  if (M != nullptr)
   {
     return 1;
   }
@@ -237,7 +237,7 @@ void displayKitchenWithMenu(ListKitchen L)
   {
     cout << "Belum ada kitchen." << endl;
   }
-  while (K != Nil)
+  while (K != nullptr)
   {
     cout << "[" << K->info.idKitchen << "] " << K->info.namaKitchen
          << " | " << K->info.alamat << " | " << K->info.jamOperasional
@@ -255,10 +255,10 @@ void displayMenuWithKitchen(ListKitchen L)
   adrKitchen K = L.first;
   adrMenu M;
   int jumlah = 0;
-  while (K != Nil)
+  while (K != nullptr)
   {
     M = K->firstMenu;
-    while (M != Nil)
+    while (M != nullptr)
     {
       cout << M->info.idMenu << " " << M->info.namaMenu
            << " -> " << K->info.idKitchen << " " << K->info.namaKitchen << endl;
@@ -282,7 +282,7 @@ void displayMenuKitchen(adrKitchen K)
   {
     cout << "  (belum ada menu)" << endl;
   }
-  while (M != Nil)
+  while (M != nullptr)
   {
     cout << "  " << M->info.idMenu << " " << M->info.namaMenu
          << " | " << M->info.kategori << " | Rp" << M->info.harga
@@ -298,7 +298,7 @@ float averagePrice(adrKitchen K)
   int total = 0;
   int jumlah = countMenu(K);
   adrMenu M = K->firstMenu;
-  while (M != Nil)
+  while (M != nullptr)
   {
     total = total + M->info.harga;
     M = M->next;
@@ -320,7 +320,7 @@ float soldOutPercentage(adrKitchen K)
   int habis = 0;
   int jumlah = countMenu(K);
   adrMenu M = K->firstMenu;
-  while (M != Nil)
+  while (M != nullptr)
   {
     if (M->info.stok == 0)
     {
@@ -347,7 +347,7 @@ void displayStatistik(ListKitchen L)
   {
     cout << "Belum ada kitchen." << endl;
   }
-  while (K != Nil)
+  while (K != nullptr)
   {
     cout << "[" << K->info.idKitchen << "] " << K->info.namaKitchen << endl;
     cout << "  Jumlah menu : " << countMenu(K) << endl;

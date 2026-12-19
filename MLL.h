@@ -5,8 +5,6 @@
 #include <string>
 using namespace std;
 
-#define Nil NULL
-
 struct Kitchen
 {
   string idKitchen;

@@ -41,13 +41,13 @@ string inputLine(string prompt)
 
 /* I.S. root mungkin kosong
    F.S. idKitchen berisi id dari input pengguna, mengembalikan node BST dengan id tersebut,
-        atau Nil dan menampilkan pesan jika kitchen tidak ditemukan */
+        atau nullptr dan menampilkan pesan jika kitchen tidak ditemukan */
 adrBST cariKitchen(adrBST root, string &idKitchen)
 {
   cout << "ID kitchen : ";
   cin >> idKitchen;
   adrBST N = searchBST(root, idKitchen);
-  if (N == Nil)
+  if (N == nullptr)
   {
     cout << "Kitchen tidak ditemukan." << endl;
   }
@@ -94,7 +94,7 @@ int main()
       Kitchen dataKitchen;
       cout << "ID kitchen      : ";
       cin >> dataKitchen.idKitchen;
-      if (searchBST(root, dataKitchen.idKitchen) != Nil)
+      if (searchBST(root, dataKitchen.idKitchen) != nullptr)
       {
         cout << "ID kitchen sudah dipakai." << endl;
       }
@@ -114,13 +114,13 @@ int main()
     else if (pilihan == 2)
     {
       adrBST N = cariKitchen(root, idKitchen);
-      if (N != Nil)
+      if (N != nullptr)
       {
         Menu dataMenu;
         cout << "ID menu    : ";
         cin >> dataMenu.idMenu;
         searchMenu(L, dataMenu.idMenu, K, M);
-        if (M != Nil)
+        if (M != nullptr)
         {
           cout << "ID menu sudah dipakai." << endl;
         }
@@ -141,7 +141,7 @@ int main()
     else if (pilihan == 3)
     {
       adrBST N = cariKitchen(root, idKitchen);
-      if (N != Nil)
+      if (N != nullptr)
       {
         K = N->data;
         root = deleteBST(root, idKitchen);
@@ -154,7 +154,7 @@ int main()
       cout << "ID menu : ";
       cin >> idMenu;
       searchMenu(L, idMenu, K, M);
-      if (M == Nil)
+      if (M == nullptr)
       {
         cout << "Menu tidak ditemukan." << endl;
       }
@@ -167,7 +167,7 @@ int main()
     else if (pilihan == 5)
     {
       adrBST N = cariKitchen(root, idKitchen);
-      if (N != Nil)
+      if (N != nullptr)
       {
         K = N->data;
         cout << "Nama            : " << K->info.namaKitchen << endl;
@@ -181,7 +181,7 @@ int main()
       cout << "ID menu : ";
       cin >> idMenu;
       searchMenu(L, idMenu, K, M);
-      if (M == Nil)
+      if (M == nullptr)
       {
         cout << "Menu tidak ditemukan." << endl;
       }
@@ -196,7 +196,7 @@ int main()
     else if (pilihan == 7)
     {
       adrBST N = cariKitchen(root, idKitchen);
-      if (N != Nil)
+      if (N != nullptr)
       {
         cout << "ID menu    : ";
         cin >> idMenu;
@@ -221,7 +221,7 @@ int main()
     else if (pilihan == 10)
     {
       adrBST N = cariKitchen(root, idKitchen);
-      if (N != Nil)
+      if (N != nullptr)
       {
         cout << "Menu " << N->data->info.namaKitchen << ":" << endl;
         displayMenuKitchen(N->data);
@@ -245,7 +245,7 @@ int main()
     }
     else if (pilihan == 13)
     {
-      if (root == Nil)
+      if (root == nullptr)
       {
         cout << "Tree kosong." << endl;
       }

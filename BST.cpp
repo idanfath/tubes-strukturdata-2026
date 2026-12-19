@@ -1,21 +1,21 @@
 #include "BST.h"
 
 /* I.S. sembarang
-   F.S. terbentuk tree kosong, root bernilai Nil */
+   F.S. terbentuk tree kosong, root bernilai nullptr */
 void createTree(adrBST &root)
 {
-  root = Nil;
+  root = nullptr;
 }
 
 /* I.S. key berisi id kitchen, data menunjuk elemen kitchen di MLL
-   F.S. mengembalikan alamat node baru berisi key dan data, left dan right bernilai Nil */
+   F.S. mengembalikan alamat node baru berisi key dan data, left dan right bernilai nullptr */
 adrBST createNodeBST(string key, adrKitchen data)
 {
   adrBST P = new nodeBST;
   P->key = key;
   P->data = data;
-  P->left = Nil;
-  P->right = Nil;
+  P->left = nullptr;
+  P->right = nullptr;
   return P;
 }
 
@@ -23,7 +23,7 @@ adrBST createNodeBST(string key, adrKitchen data)
    F.S. P masuk ke tree sesuai aturan BST, tidak dimasukkan jika key sudah ada */
 void insertBST(adrBST &root, adrBST P)
 {
-  if (root == Nil)
+  if (root == nullptr)
   {
     root = P;
   }
@@ -38,10 +38,10 @@ void insertBST(adrBST &root, adrBST P)
 }
 
 /* I.S. root mungkin kosong
-   F.S. mengembalikan alamat node dengan key tersebut, atau Nil jika tidak ada */
+   F.S. mengembalikan alamat node dengan key tersebut, atau nullptr jika tidak ada */
 adrBST searchBST(adrBST root, string key)
 {
-  if (root == Nil || root->key == key)
+  if (root == nullptr || root->key == key)
   {
     return root;
   }
@@ -60,7 +60,7 @@ adrBST searchBST(adrBST root, string key)
 adrBST deleteBST(adrBST root, string key)
 {
   adrBST temp;
-  if (root == Nil)
+  if (root == nullptr)
   {
     return root;
   }
@@ -74,13 +74,13 @@ adrBST deleteBST(adrBST root, string key)
   }
   else
   {
-    if (root->left == Nil)
+    if (root->left == nullptr)
     {
       temp = root->right;
       delete root;
       return temp;
     }
-    else if (root->right == Nil)
+    else if (root->right == nullptr)
     {
       temp = root->left;
       delete root;
@@ -101,7 +101,7 @@ adrBST deleteBST(adrBST root, string key)
    F.S. menampilkan key setiap node secara in-order */
 void inOrder(adrBST root)
 {
-  if (root != Nil)
+  if (root != nullptr)
   {
     inOrder(root->left);
     cout << root->key << " ";
@@ -113,7 +113,7 @@ void inOrder(adrBST root)
    F.S. menampilkan key setiap node secara pre-order */
 void preOrder(adrBST root)
 {
-  if (root != Nil)
+  if (root != nullptr)
   {
     cout << root->key << " ";
     preOrder(root->left);
@@ -125,7 +125,7 @@ void preOrder(adrBST root)
    F.S. menampilkan key setiap node secara post-order */
 void postOrder(adrBST root)
 {
-  if (root != Nil)
+  if (root != nullptr)
   {
     postOrder(root->left);
     postOrder(root->right);
@@ -137,7 +137,7 @@ void postOrder(adrBST root)
    F.S. mengembalikan alamat node dengan key terkecil */
 adrBST minBST(adrBST root)
 {
-  if (root->left == Nil)
+  if (root->left == nullptr)
   {
     return root;
   }
@@ -151,7 +151,7 @@ adrBST minBST(adrBST root)
    F.S. mengembalikan alamat node dengan key terbesar */
 adrBST maxBST(adrBST root)
 {
-  if (root->right == Nil)
+  if (root->right == nullptr)
   {
     return root;
   }
@@ -166,7 +166,7 @@ adrBST maxBST(adrBST root)
 int heightBST(adrBST root)
 {
   int kiri, kanan;
-  if (root == Nil)
+  if (root == nullptr)
   {
     return 0;
   }
@@ -186,7 +186,7 @@ int heightBST(adrBST root)
    F.S. mengembalikan jumlah node di tree */
 int countNodeBST(adrBST root)
 {
-  if (root == Nil)
+  if (root == nullptr)
   {
     return 0;
   }
